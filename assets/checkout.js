@@ -53,8 +53,8 @@
 
   var stripe,elements,intent,busy=false,done=false;
   function setBusy(on,text){busy=on;btn.disabled=on;btn.classList.toggle("busy",on);label.textContent=on?(text||"Processing your order..."):LABEL;nameIn.readOnly=on;emailIn.readOnly=on}
-  function accessUrl(){return base+"/access/?payment_intent="+encodeURIComponent(intent.payment_intent)+"&payment_intent_client_secret="+encodeURIComponent(intent.client_secret)}
-  function finish(){done=true;setBusy(true,"Opening your playbook...");location.replace(accessUrl())}
+  function accessUrl(){return base+(intent.upsell?"/upsell/":"/access/")+"?payment_intent="+encodeURIComponent(intent.payment_intent)+"&payment_intent_client_secret="+encodeURIComponent(intent.client_secret)}
+  function finish(){done=true;setBusy(true,intent.upsell?"Order confirmed...":"Opening your playbook...");location.replace(accessUrl())}
   function fail(msg){if(done)return;setBusy(false);err.textContent=msg||"We could not complete your payment. Please try again."}
   function prepare(who,wallet){
     return call({action:"prepare_intent",client_secret:intent.client_secret,name:who.name,email:who.email,wallet:!!wallet}).then(function(d){
@@ -66,7 +66,7 @@
     });
   }
   function confirm(extra){
-    var params={return_url:base+"/access/"};
+    var params={return_url:base+(intent.upsell?"/upsell/":"/access/")};
     if(extra)params.payment_method_data={billing_details:extra};
     return stripe.confirmPayment({elements:elements,confirmParams:params,redirect:"if_required"}).then(function(res){
       if(res.error){
@@ -112,13 +112,15 @@
   function mount(cfg,d){
     intent=d;
     sess("cgl_pi",d.client_secret);
+    var consent=$("co-consent");if(consent)consent.classList.toggle("hidden",!d.upsell);
     elements=stripe.elements({clientSecret:d.client_secret,appearance:appearance,loader:"never",locale:"en",
       fonts:[{cssSrc:"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"}]});
     var pay=elements.create("payment",{
       layout:{type:"tabs",defaultCollapsed:false},
       wallets:{applePay:"never",googlePay:"never",link:"never"},
       fields:{billingDetails:{name:"never",email:"never"}},
-      defaultValues:{billingDetails:{address:{country:"US"}}}
+      defaultValues:{billingDetails:{address:{country:"US"}}},
+      terms:{card:"never",applePay:"never",googlePay:"never"}
     });
     var shown=false;
     function show(){if(shown)return;shown=true;loading.classList.add("hidden");form.classList.remove("co-pending");btn.disabled=false}
@@ -161,7 +163,7 @@
     if(pf.name&&!nameIn.value)nameIn.value=pf.name;
     var em=eEmail||pf.email||"";if(em&&!emailIn.value)emailIn.value=em;
     var nonce=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
-    var made=call(withOrder({action:"create_intent",nonce:nonce,client_secret:sess("cgl_pi")||""}));
+    var made=call(withOrder({action:"create_intent",nonce:nonce,client_secret:sess("cgl_pi")||"",upsell:true}));
     return Promise.all([stripeReady,made]).then(function(res){
       var d=res[1];
       if(!d.ok||!d.client_secret)throw new Error(d.error||"Checkout is unavailable. Please try again.");

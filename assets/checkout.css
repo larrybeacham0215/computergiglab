@@ -137,3 +137,7 @@
 .co-secure{font-size:12.5px;text-align:left}
 }
 @media (max-width:760px){.co .co-lock{display:none}}
+
+.co-consent{margin:10px 0 0;font-size:11.5px;line-height:1.4;color:var(--mute);text-align:center}
+.co-consent a{color:#145a55}
+@media (min-width:901px) and (max-height:780px){.co-consent{margin-top:7px;font-size:11px}}
