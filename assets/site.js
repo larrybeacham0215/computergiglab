@@ -34,7 +34,7 @@
       ev.preventDefault();
       var label=b.textContent,err=b.parentNode.querySelector(".err");
       if(err)err.textContent="";b.disabled=true;b.textContent="Opening secure checkout...";
-      call({action:"checkout",r:r,ad:ad,e:e,from:page,base:base}).then(function(d){
+      call({action:"checkout",r:r,ad:ad,e:e,from:page,base:base,ab:window.CGL_AB?CGL_AB.kind+"-"+CGL_AB.variant:""}).then(function(d){
         if(d.ok&&d.url){location.href=d.url;return}
         throw new Error(d.error||"Checkout is unavailable. Please try again.");
       }).catch(function(x){if(err)err.textContent=x.message==="Failed to fetch"?"We could not reach checkout. Please try again.":x.message;b.disabled=false;b.textContent=label});
@@ -53,21 +53,23 @@
     }).catch(fb);
   }
   if(page==="access"){
-    var t=q.get("t")||"",sid=q.get("session_id")||"",tries=0;
+    var t=q.get("t")||"",sid=q.get("session_id")||"",pi=q.get("payment_intent")||"",pis=q.get("payment_intent_client_secret")||"",tries=0;
     function show(id){["loading","ready","missing"].forEach(function(i){$("#"+i).classList.toggle("hidden",i!==id)})}
     function load(){
-      call({action:"access",t:t,session_id:sid}).then(function(d){
+      call({action:"access",t:t,session_id:sid,payment_intent:pi,client_secret:pis}).then(function(d){
         if(d.ok){
+          try{sessionStorage.removeItem("cgl_pi")}catch(x){}
           history.replaceState(null,"",location.pathname+"?t="+d.token);
           $("#dl").href=d.download;$("#view").href=d.view;
           $("#who").textContent="A copy of this link was sent to "+d.email+".";
           show("ready");return;
         }
         if(d.state==="pending"&&tries++<8){setTimeout(load,2500);return}
+        if(d.state==="unpaid"&&pi){location.replace(base+"/checkout/");return}
         show("missing");
       }).catch(function(){show("missing")});
     }
-    if(t||sid)load();else show("missing");
+    if(t||sid||(pi&&pis))load();else show("missing");
   }
   if(page==="unsubscribe"){
     var u=q.get("u")||"",ub=$("#unsub");
