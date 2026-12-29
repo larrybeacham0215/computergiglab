@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,400..600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/offer.css?v=3">
+<link rel="stylesheet" href="../assets/offer.css?v=4">
 <script>
 /* Thank-you video split test.
    Kill switch: set AB_MODE to "video" or "novideo" to show one version to everyone and stop the test.
@@ -76,9 +76,9 @@
   box.className="o-video o-pitch";
   box.setAttribute("data-video","");
   box.setAttribute("data-video-src","assets/cgl-thank-you-video.mp4");
-  box.setAttribute("data-video-poster","../assets/cgl-thank-you-video-poster.jpg");
+  box.setAttribute("data-video-poster","../assets/cgl-thank-you-video-poster.jpg?v=2");
   var im=document.createElement("img");
-  im.className="o-poster";im.src="../assets/cgl-thank-you-video-poster.jpg";im.alt="A short video about The AI Operator Playbook";im.width=1280;im.height=720;
+  im.className="o-poster";im.src="../assets/cgl-thank-you-video-poster.jpg?v=2";im.alt="A short video about The AI Operator Playbook";im.width=1280;im.height=720;
   box.appendChild(im);
   g.removeAttribute("data-video");g.removeAttribute("data-video-poster");g.classList.add("o-graphic");
   mid.insertBefore(box,mid.firstChild);
@@ -114,6 +114,6 @@
 </div></footer>
 <script src="../assets/site.js?v=2"></script>
 <script src="../assets/offer.js?v=1"></script>
-<script src="../assets/ab-thank-you.js?v=1"></script>
+<script src="../assets/ab-thank-you.js?v=2"></script>
 </body>
 </html>

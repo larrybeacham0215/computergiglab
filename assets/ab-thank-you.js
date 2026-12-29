@@ -27,6 +27,15 @@
   },true);
   var v=document.querySelector(".o-pitch video");
   if(!v)return;
+  var box=v.parentNode,ov=document.createElement("button");
+  ov.type="button";ov.className="o-play";ov.setAttribute("aria-label","Play video");
+  ov.innerHTML='<img src="'+v.getAttribute("poster")+'" alt=""><span class="o-playbtn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="o-playtag">Watch the short video &middot; 1:19</span>';
+  box.appendChild(ov);
+  v.controls=false;
+  function start(){v.controls=true;if(ov.parentNode)ov.parentNode.removeChild(ov)}
+  ov.addEventListener("click",function(){start();var p=v.play();if(p&&p.catch)p.catch(function(){})});
+  v.addEventListener("play",start);
+  v.addEventListener("error",function(){v.controls=true});
   var seen={};
   function once(ev){if(!seen[ev]){seen[ev]=1;send(ev)}}
   v.addEventListener("play",function(){once("play")});

@@ -221,3 +221,10 @@
 .ab-video .o-ty .o-graphic{margin-top:28px}
 @media (min-width:1101px){.ab-video .o-ty .o-rail{align-self:start;margin-top:0}}
 @media (max-width:760px){.ab-video .o-ty .o-graphic{margin-top:22px}}
+.o-play{position:absolute;inset:0;z-index:2;width:100%;height:100%;padding:0;border:0;margin:0;cursor:pointer;background:#0d1b2e;font:inherit}
+.o-play::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(7,15,28,.35),rgba(7,15,28,.12) 60%)}
+.o-playbtn{position:absolute;z-index:1;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#f6cf7d,#d99a1e);color:#0d1b2e;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 8px rgba(240,189,92,.22);transition:transform .2s}
+.o-playbtn svg{margin-left:4px}
+.o-play:hover .o-playbtn,.o-play:focus-visible .o-playbtn{transform:scale(1.07)}
+.o-playtag{position:absolute;z-index:1;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:rgba(7,15,28,.82);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:99px;border:1px solid rgba(240,189,92,.45)}
+@media (max-width:760px){.o-playbtn{width:56px;height:56px;margin:-28px 0 0 -28px;box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 6px rgba(240,189,92,.22)}.o-playbtn svg{width:26px;height:26px}.o-playtag{font-size:11px;bottom:8px;padding:4px 10px}}
