@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,400..600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/offer.css?v=2">
-<link rel="stylesheet" href="../assets/upsell.css?v=2">
+<link rel="stylesheet" href="../assets/upsell.css?v=3">
 </head>
 <body data-page="upsell" class="offer o-pb up">
 <header class="o-top"><div class="wrap"><a class="brand" href="../"><img src="../favicon.svg" alt="" width="34" height="34"><span>Computer Gig <b>Lab</b></span></a><span class="o-topnote">Optional Add-On</span></div></header>
@@ -25,18 +25,15 @@
 <main>
 <section id="up-loading" class="up-loading" role="status"><span class="up-spin" aria-hidden="true"></span>Confirming your order...</section>
 <div id="up-main" class="hidden">
-<section class="up-hero"><div class="wrap up-grid">
-<div class="up-copy">
+<section class="up-hero up-vhero"><div class="wrap">
+<div class="up-vhead">
 <div class="up-eyebrow" id="up-eyebrow"><span>One-Time Add-On</span> The AI Operator Video Training</div>
 <h1 id="up-title">Watch 20 Gigs Built <em>Step by Step</em> on Screen</h1>
-<p class="up-sub" id="up-sub">Your playbook tells you what to do. The video training shows you each step on screen, and a Gig Kit for every video gives you the files to start right away.</p>
-<ul class="checks up-checks">
-<li><b>20 start-to-finish walkthroughs</b> of the most beginner-friendly gigs</li>
-<li><b>20 downloadable Gig Kits</b> with checklists, prompts, trackers and samples</li>
-<li><b>More batches on the way</b>, added to your library at no extra cost</li>
-</ul>
+</div>
+<div class="up-vstage">
+<div class="o-video up-video" id="up-video" data-src="../assets/cgl-upsell-video.mp4?v=1" data-poster="../assets/cgl-upsell-video-poster.jpg?v=1"><img class="o-poster" src="../assets/cgl-upsell-video-poster.jpg?v=1" alt="A short video about The AI Operator Video Training" width="1280" height="720"></div>
 <div class="up-buy">
-<div class="up-price"><div><span class="up-plabel">Add to your order</span><strong data-price>$47</strong></div><p>One-time payment.<br>No subscription.</p></div>
+<div class="up-price"><div><span class="up-plabel">Add to your order</span><strong data-price>$47</strong></div><p>One-time payment. <br>No subscription.</p></div>
 <div class="up-err" id="up-err" role="alert"></div>
 <div id="up-card" class="up-card hidden"><p>Use a different card to add the video training.</p><div id="up-stripe"></div><button class="btn full o-cta" id="up-card-go" type="button">Complete My Add-On</button></div>
 <button class="btn full o-cta up-yes" id="up-yes" type="button" data-primary><span class="up-spin up-bspin" aria-hidden="true"></span><span id="up-label">Yes, add it to my order</span></button>
@@ -44,22 +41,17 @@
 <a class="up-no" id="up-no" href="#">No thanks, take me to my playbook</a>
 </div>
 </div>
-<aside class="up-side">
-<div class="up-mock" aria-hidden="true">
-<div class="up-screen">
-<div class="up-bar"><i></i><i></i><i></i><span>Video Library</span></div>
-<div class="up-player">
-<div class="up-ui"><div class="up-ui-side"><b></b><b></b><b></b><b></b></div><div class="up-ui-main"><em></em><span></span><span></span><span class="s"></span><div class="up-ui-row"><i></i><i></i><i></i></div></div></div>
-<div class="up-play"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></div>
-<div class="up-cap"><small>Walkthrough 01</small>Review Response Desk for Cafes</div>
-<div class="up-prog"><i></i></div>
-</div>
-<div class="up-thumbs"><div><small>02</small>Google Profile Posts</div><div><small>03</small>Menu Descriptions</div><div><small>04</small>Missed-Call Text-Back</div></div>
-</div>
-<div class="up-badge"><strong>20</strong><span>Videos +<br>20 Gig Kits</span></div>
+<div class="up-vmore">
+<div class="up-copy">
+<p class="up-sub" id="up-sub">Your playbook tells you what to do. The video training shows you each step on screen, and a Gig Kit for every video gives you the files to start right away.</p>
+<ul class="checks up-checks">
+<li><b>20 start-to-finish walkthroughs</b> of the most beginner-friendly gigs</li>
+<li><b>20 downloadable Gig Kits</b> with checklists, prompts, trackers and samples</li>
+<li><b>More batches on the way</b>, added to your library at no extra cost</li>
+</ul>
 </div>
 <div class="up-guar"><img src="../assets/guarantee-seal.svg" alt="14-Day Money-Back Guarantee seal" width="240" height="240"><div><strong>14-Day Money-Back Guarantee</strong><p>Try the video training for 14 days. If it's not right for you, email us and we'll refund your payment.</p></div></div>
-</aside>
+</div>
 </div></section>
 <section class="up-sec"><div class="wrap">
 <div class="up-head"><div class="up-kick">Why Add the Videos</div><h2>See Exactly What to Click</h2><p>Reading a step is one thing. Seeing it laid out on screen, with the files ready to use, makes it much easier to follow.</p></div>
@@ -116,5 +108,6 @@
 </div></footer>
 <script src="../assets/site.js?v=4"></script>
 <script src="../assets/upsell.js?v=2"></script>
+<script src="../assets/upsell-video.js?v=1"></script>
 </body>
 </html>

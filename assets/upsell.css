@@ -139,6 +139,65 @@
 .up-thumbs div{font-size:10px;padding:6px}
 }
 
+/* Upsell pitch video */
+.up-vhero{padding:22px 0 40px}
+.up-vhead{text-align:center;max-width:900px;margin:0 auto 16px}
+.up-vhead .up-eyebrow{justify-content:center;margin-bottom:8px}
+.up-vhero h1{font-size:clamp(28px,3vw,40px)}
+.up-vstage{--vw:min(100%,calc((100vh - 430px) * 16 / 9),860px);width:max(var(--vw),min(100%,520px));margin:0 auto}
+.offer .up-video{margin:0 auto 14px;background:#0d1b2e}
+.offer .up-video video{background:#0d1b2e}
+.up-vplay{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:inherit}
+.up-vplay-ic{width:76px;height:76px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(240,189,92,.22),0 12px 30px rgba(0,0,0,.45);transition:transform .15s}
+.up-vplay:hover .up-vplay-ic,.up-vplay:focus-visible .up-vplay-ic{transform:scale(1.07)}
+.up-vplay-tx{background:rgba(8,17,31,.82);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;padding:6px 14px;border-radius:99px}
+.up-vstage .up-buy{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center;padding:12px 18px 10px}
+.up-vstage .up-price{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;gap:2px;margin:0}
+.up-vstage .up-price p{text-align:left;font-size:12px}
+.up-vstage .up-price p br{display:none}
+.up-vstage .up-yes{grid-column:2;grid-row:1}
+.up-vstage .up-err,.up-vstage .up-card,.up-vstage .up-fine,.up-vstage .up-no{grid-column:1/-1}
+.up-vstage .up-err{margin:10px 0 0;order:2}
+.up-vstage .up-card{order:3;margin-top:12px}
+.up-vstage .up-fine{order:4}
+.up-vstage .up-no{order:5}
+.up-vmore{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;max-width:1000px;margin:30px auto 0}
+.up-vmore .up-sub{margin:0 0 12px;max-width:none}
+.up-vmore .up-checks{margin:0}
+.up-vmore .up-guar{margin:0}
+@media (min-width:901px) and (max-height:800px){
+.up-vhero{padding:12px 0 28px}
+.up-vhead{margin-bottom:10px}
+.up-vhead .up-eyebrow{margin-bottom:6px}
+.up-vhero h1{font-size:30px}
+.up-vstage{--vw:min(100%,calc((100vh - 360px) * 16 / 9),860px)}
+.offer .up-video{margin-bottom:10px}
+.up-vstage .up-buy{padding:9px 16px 8px}
+.up-vstage .up-price strong{font-size:26px}
+.up-vplay-ic{width:64px;height:64px}
+}
+@media (max-width:900px){
+.up-vstage{width:min(100%,640px)}
+.up-vmore{grid-template-columns:1fr;gap:18px;max-width:640px}
+}
+@media (max-width:640px){
+.up-vhero{padding:12px 0 26px}
+.up-vhead{margin-bottom:10px}
+.up-vhero h1{font-size:25px}
+.offer .up-video{margin-bottom:10px}
+.up-vplay{gap:8px}
+.up-vplay-ic{width:54px;height:54px;box-shadow:0 0 0 7px rgba(240,189,92,.22),0 8px 20px rgba(0,0,0,.45)}
+.up-vplay-ic svg{width:26px;height:26px}
+.up-vplay-tx{font-size:11.5px;padding:4px 11px}
+.up-vstage .up-buy{display:block;padding:12px 14px 10px}
+.up-vstage .up-price{flex-direction:row;align-items:center;margin-bottom:8px}
+.up-vstage .up-price p{text-align:right}
+.up-vstage .up-price p br{display:inline}
+.up-vstage .up-err{margin:0 0 10px}
+.up-vstage .up-card{margin-top:0}
+.up-vmore{margin-top:22px}
+}
+
 /* Video library */
 .vl-hero{background:radial-gradient(900px 420px at 70% 0%,#145a55 0%,#0b3b3a 55%,#062423 100%);color:#fff;padding:34px 0 36px}
 .vl-hero h1{color:#fff;font-size:clamp(30px,3.4vw,44px);font-weight:800}
