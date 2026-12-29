@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /access/
+Disallow: /thank-you/
+Disallow: /unsubscribe/
+Sitemap: https://computergiglab.com/sitemap.xml

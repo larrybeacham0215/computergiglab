@@ -1,0 +1,84 @@
+(function(){
+  var API="https://myanlehtftniumeemlhr.supabase.co/functions/v1/cgl-api";
+  var root=document.documentElement.getAttribute("data-root")||"./";
+  var base=new URL(root,location.href).href.replace(/\/$/,"");
+  var q=new URLSearchParams(location.search);
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function tag(v){return String(v||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,80)}
+  var ad=tag(q.get("ad"));
+  if(ad){store("cgl_ad",ad);store("cgl_src",tag(q.get("utm_source")));store("cgl_cmp",tag(q.get("utm_campaign")))}
+  else ad=store("cgl_ad")||"";
+  var r=q.get("r")||"";
+  if(/^[0-9a-f]{64}$/.test(r)) store("cgl_r",r); else r=store("cgl_r")||"";
+  var e=tag(q.get("e"));
+  var visitor=store("cgl_v");
+  if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));store("cgl_v",visitor)}
+  function call(body){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(body)}).then(function(x){return x.json()})}
+  var page=document.body.getAttribute("data-page")||"home";
+  var attr={ad:ad,utm_source:store("cgl_src")||"",utm_campaign:store("cgl_cmp")||""};
+  try{call({action:"visit",visitor:visitor,page:page,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign,referrer:document.referrer.split("?")[0],device:innerWidth<700?"mobile":"desktop"}).catch(function(){})}catch(x){}
+  var $=function(s){return document.querySelector(s)};
+  var form=$("#optin");
+  if(form) form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var b=form.querySelector("button"),err=$("#optin-err"),label=b.textContent;
+    err.textContent="";b.disabled=true;b.textContent="Sending your sampler...";
+    call({action:"optin",first_name:form.first_name.value,email:form.email.value,website:form.website.value,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign}).then(function(d){
+      if(d.ok&&d.r){store("cgl_r",d.r);location.href=base+"/thank-you/?r="+d.r;return}
+      if(d.ok&&d.existing){try{localStorage.removeItem("cgl_r")}catch(x){}location.href=base+"/thank-you/?sent=1";return}
+      throw new Error(d.error||"Please try again.");
+    }).catch(function(x){err.textContent=x.message==="Failed to fetch"?"We could not reach the server. Please try again.":x.message;b.disabled=false;b.textContent=label});
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(b){
+    b.addEventListener("click",function(ev){
+      ev.preventDefault();
+      var label=b.textContent,err=b.parentNode.querySelector(".err");
+      if(err)err.textContent="";b.disabled=true;b.textContent="Opening secure checkout...";
+      call({action:"checkout",r:r,ad:ad,e:e,from:page,base:base}).then(function(d){
+        if(d.ok&&d.url){location.href=d.url;return}
+        throw new Error(d.error||"Checkout is unavailable. Please try again.");
+      }).catch(function(x){if(err)err.textContent=x.message==="Failed to fetch"?"We could not reach checkout. Please try again.":x.message;b.disabled=false;b.textContent=label});
+    });
+  });
+  window.addEventListener("pageshow",function(ev){if(ev.persisted)location.reload()});
+  if(page==="thank-you"){
+    var dl=$("#sampler"),note=$("#sampler-note"),title=$("#sampler-title");
+    if(q.get("sent")||!r){title.textContent="Check your inbox";note.textContent="Your sampler link is on its way to your email.";dl.classList.add("hidden")}
+    else call({action:"sampler",r:r}).then(function(d){
+      if(!d.ok)throw 0;
+      dl.href=d.download;
+      if(d.first_name)title.textContent=d.first_name+", your sampler is ready";
+      note.textContent=d.emailed?"We also emailed you a copy.":"Download it now and save a copy.";
+    }).catch(function(){title.textContent="Check your inbox";note.textContent="Use the link in your email to download your sampler.";dl.classList.add("hidden")});
+  }
+  if(page==="access"){
+    var t=q.get("t")||"",sid=q.get("session_id")||"",tries=0;
+    function show(id){["loading","ready","missing"].forEach(function(i){$("#"+i).classList.toggle("hidden",i!==id)})}
+    function load(){
+      call({action:"access",t:t,session_id:sid}).then(function(d){
+        if(d.ok){
+          history.replaceState(null,"",location.pathname+"?t="+d.token);
+          $("#dl").href=d.download;$("#view").href=d.view;
+          $("#who").textContent="A copy of this link was sent to "+d.email+".";
+          show("ready");return;
+        }
+        if(d.state==="pending"&&tries++<8){setTimeout(load,2500);return}
+        show("missing");
+      }).catch(function(){show("missing")});
+    }
+    if(t||sid)load();else show("missing");
+  }
+  if(page==="unsubscribe"){
+    var u=q.get("u")||"",ub=$("#unsub");
+    if(!u){ub.classList.add("hidden");$("#unsub-msg").textContent="Please use the unsubscribe link at the bottom of any Computer Gig Lab email."}
+    ub.addEventListener("click",function(){
+      ub.disabled=true;
+      call({action:"unsubscribe",u:u}).then(function(d){
+        if(!d.ok)throw 0;
+        $("#unsub-title").textContent="You are unsubscribed";
+        $("#unsub-msg").textContent="You will not receive any more Computer Gig Lab emails.";
+        ub.classList.add("hidden");
+      }).catch(function(){$("#unsub-err").textContent="We could not process that link. Please try again or email hello@computergiglab.com.";ub.disabled=false});
+    });
+  }
+})();
