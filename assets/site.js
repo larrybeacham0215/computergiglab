@@ -18,13 +18,26 @@
   var attr={ad:ad,utm_source:store("cgl_src")||"",utm_campaign:store("cgl_cmp")||""};
   try{call({action:"visit",visitor:visitor,page:(window.CGL_AB&&CGL_AB.tag)||page,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign,referrer:document.referrer.split("?")[0],device:innerWidth<700?"mobile":"desktop"}).catch(function(){})}catch(x){}
   var $=function(s){return document.querySelector(s)};
+  /* Opt-in sticker split test: link a new signup to this visitor so the lead counts for the variant.
+     Records <variant tag>/lead/<first 32 hex of sha256(lead token)> in cgl_visits, same as the thank-you test. */
+  function linkOptin(t){
+    try{
+      var ab=window.CGL_AB;
+      if(page!=="home"||!ab||!/^home\/(ab|qa|fixed)-(sticker|nosticker)$/.test(ab.tag))return Promise.resolve();
+      if(!/^[0-9a-f]{64}$/.test(t)||!(window.crypto&&crypto.subtle&&window.TextEncoder))return Promise.resolve();
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(buf){
+        var lead=Array.prototype.map.call(new Uint8Array(buf),function(b){return("0"+b.toString(16)).slice(-2)}).join("").slice(0,32);
+        return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({action:"visit",visitor:visitor,page:ab.tag+"/lead/"+lead,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign,referrer:"",device:innerWidth<700?"mobile":"desktop"}),keepalive:true}).catch(function(){});
+      }).catch(function(){});
+    }catch(x){return Promise.resolve()}
+  }
   var form=$("#optin");
   if(form) form.addEventListener("submit",function(ev){
     ev.preventDefault();
     var b=form.querySelector("button"),err=$("#optin-err"),label=b.textContent;
     err.textContent="";b.disabled=true;b.textContent="Sending your sampler...";
     call({action:"optin",first_name:form.first_name.value,email:form.email.value,website:form.website.value,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign}).then(function(d){
-      if(d.ok&&d.r){store("cgl_r",d.r);location.href=base+"/thank-you/?r="+d.r;return}
+      if(d.ok&&d.r){store("cgl_r",d.r);var go=function(){location.href=base+"/thank-you/?r="+d.r};linkOptin(d.r).then(go,go);return}
       if(d.ok&&d.existing){try{localStorage.removeItem("cgl_r")}catch(x){}location.href=base+"/thank-you/?sent=1";return}
       throw new Error(d.error||"Please try again.");
     }).catch(function(x){err.textContent=x.message==="Failed to fetch"?"We could not reach the server. Please try again.":x.message;b.disabled=false;b.textContent=label});

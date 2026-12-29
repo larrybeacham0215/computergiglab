@@ -21,6 +21,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,400..600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/site.css">
+<script>
+/* Opt-in sticker split test.
+   Kill switch: set AB_MODE to "sticker" or "nosticker" to show one version to everyone and stop the test.
+   QA override: add ?v=sticker or ?v=nosticker to the URL. Overrides are not saved and are logged as qa. */
+(function(){
+  var AB_MODE="split",KEY="cgl_ab_optin";
+  function ok(v){return v==="sticker"||v==="nosticker"}
+  function ck(){var m=document.cookie.match(/(?:^|; )cgl_ab_optin=([^;]*)/);return m?m[1]:""}
+  function ls(){try{return localStorage.getItem(KEY)||""}catch(e){return ""}}
+  var force=new URLSearchParams(location.search).get("v"),v,kind="ab";
+  if(ok(force)){v=force;kind="qa"}
+  else if(ok(AB_MODE)){v=AB_MODE;kind="fixed"}
+  else{
+    v=ls();if(!ok(v))v=ck();
+    if(!ok(v)){var n=new Uint32Array(1);(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(n):(n[0]=Math.floor(Math.random()*4294967296));v=n[0]%2?"sticker":"nosticker"}
+    try{localStorage.setItem(KEY,v)}catch(e){}
+    document.cookie=KEY+"="+v+"; Max-Age=31536000; Path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");
+  }
+  window.CGL_AB={variant:v,kind:kind,tag:"home/"+kind+"-"+v};
+  if(v==="sticker")document.documentElement.classList.add("ab-sticker");
+})();
+</script>
+<style>
+/* Opt-in sticker split test: hidden unless this visitor is in the sticker variant. */
+.gig-sticker{display:none}
+html.ab-sticker .gig-sticker{display:inline-flex;align-items:center;gap:7px;position:relative;transform:rotate(-2.5deg);transform-origin:left center;background:linear-gradient(180deg,#f9d68c 0%,#f0bd5c 55%,#e3a535 100%);color:#0d1b2e;font-size:13px;font-weight:700;letter-spacing:.005em;line-height:1.2;padding:7px 14px 7px 11px;border-radius:7px;border:1px solid rgba(255,244,214,.75);box-shadow:0 6px 16px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.55) inset,0 0 0 3px rgba(240,189,92,.14);white-space:nowrap;margin:0 0 18px 4px;vertical-align:top}
+.gig-sticker svg{flex:none;width:14px;height:14px}
+@media (max-width:640px){
+ html.ab-sticker .gig-sticker{display:flex;width:max-content;max-width:100%;font-size:12px;padding:6px 11px 6px 9px;gap:6px;margin:0 0 12px 2px;transform:rotate(-2deg)}
+ html.ab-sticker .pill{margin-bottom:8px}
+}
+@media (max-width:374px){
+ html.ab-sticker .gig-sticker{font-size:11.5px;padding:5px 10px 5px 9px;gap:6px;white-space:normal;width:auto;max-width:calc(100% - 4px)}
+ html.ab-sticker .gig-sticker svg{width:12px;height:12px}
+}
+</style>
 </head>
 <body data-page="home">
 <header class="top"><div class="wrap"><a class="brand" href="./"><img src="./favicon.svg" alt="" width="34" height="34"><span>Computer Gig <b>Lab</b></span></a><span class="topnote">Practical playbooks for computer-based work</span></div></header>
@@ -28,6 +64,7 @@
 <section class="hero"><div class="wrap hgrid">
 <div>
 <span class="pill">Free 10-Gig Sampler</span>
+<span class="gig-sticker"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.47 5.2 5.7.74-4.18 3.94 1.07 5.66L10 14.36l-5.06 2.78 1.07-5.66L1.83 7.54l5.7-.74z" fill="#0d1b2e"/></svg><span>You won't find these on the typical side-hustle lists</span></span>
 <h1>10 Computer Gigs You Can Start Making Money With <em>This Week</em></h1>
 <p class="sub">Get 10 free computer gig ideas you can start from home. Browse the list, pick the one that fits you, and see exactly how to get started.</p>
 <form class="optin" id="optin">
@@ -71,6 +108,6 @@
 <p>Computer Gig Lab publishes educational guides about services you can offer on your own. This is not a job board and we do not list job openings. No income or results are promised.</p>
 <p>&copy; 2026 Computer Gig Lab. All rights reserved.</p>
 </div></footer>
-<script src="./assets/site.js"></script>
+<script src="./assets/site.js?v=5"></script>
 </body>
 </html>
