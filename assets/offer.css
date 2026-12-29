@@ -183,3 +183,36 @@
 .o-cmp span{display:block}
 .offer .o-fine span{white-space:nowrap}
 .offer h2,.offer .shead p,.offer .o-final p{text-wrap:balance}
+
+
+/* 14-day money-back guarantee block (hero, under the price line) */
+.offer .o-guar{display:flex;align-items:center;gap:16px;max-width:460px;margin:16px auto 0;padding:10px 20px 10px 12px;border-radius:16px;text-align:left}
+.offer .o-guar img{flex:none;width:84px;height:84px;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18))}
+.offer .o-guar p{margin:0;font-size:14.5px;line-height:1.45;font-weight:500;text-wrap:balance}
+.o-ty .o-guar{background:rgba(255,255,255,.72);border:1px solid #e6d3a8;box-shadow:0 8px 22px rgba(154,106,12,.08)}
+.o-ty .o-guar p{color:#2b3545}
+.o-pb .o-guar{background:rgba(255,255,255,.06);border:1px solid rgba(232,180,74,.38)}
+.o-pb .o-guar p{color:#e3f1ef}
+.o-pb .o-guar img{filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+@media (max-width:760px){
+ .offer .o-guar{gap:12px;margin-top:14px;padding:8px 14px 8px 8px;border-radius:14px;max-width:420px}
+ .offer .o-guar img{width:70px;height:70px}
+ .offer .o-guar p{font-size:13.5px}
+}
+
+
+/* Desktop: the guarantee sits in the right rail beside the buy button, so the hero keeps its size.
+   Below 1101px the rails are hidden and the block under the price line is shown instead. */
+.offer .o-guar-rail{display:none}
+@media (min-width:1101px){
+ .offer .o-guar-mid{display:none}
+ .offer .o-guar-rail{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 0;padding:16px 16px 18px;text-align:center;border-radius:16px}
+ .offer .o-guar-rail img{width:104px;height:104px}
+ .offer .o-guar-rail p{font-size:14px;line-height:1.45}
+ .offer .o-rail{margin-bottom:0}
+}
+@media (min-width:1320px){
+ .offer .o-hero .wrap{width:min(1400px,100% - 40px)}
+ .offer .o-stage{gap:32px}
+ .offer .o-guar-rail{padding:16px 14px 18px}
+}
