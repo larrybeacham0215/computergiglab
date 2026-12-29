@@ -43,13 +43,14 @@
   window.addEventListener("pageshow",function(ev){if(ev.persisted)location.reload()});
   if(page==="thank-you"){
     var dl=$("#sampler"),note=$("#sampler-note"),title=$("#sampler-title");
-    if(q.get("sent")||!r){title.textContent="Check your inbox";note.textContent="Your sampler link is on its way to your email.";dl.classList.add("hidden")}
+    var fb=function(){dl.href=base+"/dl/computer-gig-lab-free-sampler.pdf";dl.setAttribute("download","");dl.classList.remove("hidden");title.textContent="Your free sampler is ready";note.textContent="Download it now and save a copy."};
+    if(q.get("sent")||!r){fb()}
     else call({action:"sampler",r:r}).then(function(d){
       if(!d.ok)throw 0;
       dl.href=d.download;
       if(d.first_name)title.textContent=d.first_name+", your sampler is ready";
       note.textContent=d.emailed?"We also emailed you a copy.":"Download it now and save a copy.";
-    }).catch(function(){title.textContent="Check your inbox";note.textContent="Use the link in your email to download your sampler.";dl.classList.add("hidden")});
+    }).catch(fb);
   }
   if(page==="access"){
     var t=q.get("t")||"",sid=q.get("session_id")||"",tries=0;

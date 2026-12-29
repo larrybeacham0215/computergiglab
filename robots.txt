@@ -4,3 +4,4 @@ Disallow: /thank-you/
 Disallow: /unsubscribe/
 Disallow: /checkout/
 Sitemap: https://computergiglab.com/sitemap.xml
+Disallow: /dl/
