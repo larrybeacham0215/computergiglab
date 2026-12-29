@@ -16,7 +16,7 @@
   function call(body){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(body)}).then(function(x){return x.json()})}
   var page=document.body.getAttribute("data-page")||"home";
   var attr={ad:ad,utm_source:store("cgl_src")||"",utm_campaign:store("cgl_cmp")||""};
-  try{call({action:"visit",visitor:visitor,page:page,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign,referrer:document.referrer.split("?")[0],device:innerWidth<700?"mobile":"desktop"}).catch(function(){})}catch(x){}
+  try{call({action:"visit",visitor:visitor,page:(window.CGL_AB&&CGL_AB.tag)||page,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign,referrer:document.referrer.split("?")[0],device:innerWidth<700?"mobile":"desktop"}).catch(function(){})}catch(x){}
   var $=function(s){return document.querySelector(s)};
   var form=$("#optin");
   if(form) form.addEventListener("submit",function(ev){

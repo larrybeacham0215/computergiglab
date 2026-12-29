@@ -21,7 +21,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,400..600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/offer.css?v=2">
+<link rel="stylesheet" href="../assets/offer.css?v=3">
+<script>
+/* Thank-you video split test.
+   Kill switch: set AB_MODE to "video" or "novideo" to show one version to everyone and stop the test.
+   QA override: add ?v=video or ?v=novideo to the URL. Overrides are not saved and are logged as qa. */
+(function(){
+  var AB_MODE="split",KEY="cgl_ab_ty";
+  function ok(v){return v==="video"||v==="novideo"}
+  function ck(){var m=document.cookie.match(/(?:^|; )cgl_ab_ty=([^;]*)/);return m?m[1]:""}
+  function ls(){try{return localStorage.getItem(KEY)||""}catch(e){return ""}}
+  var force=new URLSearchParams(location.search).get("v"),v,kind="ab";
+  if(ok(force)){v=force;kind="qa"}
+  else if(ok(AB_MODE)){v=AB_MODE;kind="fixed"}
+  else{
+    v=ls();if(!ok(v))v=ck();
+    if(!ok(v)){var n=new Uint32Array(1);(window.crypto&&crypto.getRandomValues)?crypto.getRandomValues(n):(n[0]=Math.floor(Math.random()*4294967296));v=n[0]%2?"video":"novideo"}
+    try{localStorage.setItem(KEY,v)}catch(e){}
+    document.cookie=KEY+"="+v+"; Max-Age=31536000; Path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");
+  }
+  window.CGL_AB={variant:v,kind:kind,tag:"thank-you/"+kind+"-"+v};
+  if(v==="video")document.documentElement.classList.add("ab-video");
+})();
+</script>
 </head>
 <body data-page="thank-you" class="offer o-ty">
 <div class="o-confirm" role="status"><div class="wrap">
@@ -45,6 +67,24 @@
 <aside class="o-rail o-mini"><div class="kick">What you unlock</div><ul class="checks"><li>90 more complete playbooks</li><li>All four business categories</li><li>Pricing guidance for setup and monthly work</li><li>A 30-day scorecard</li></ul><div class="o-guar o-guar-rail"><img src="../assets/guarantee-seal.svg" alt="14-Day Money-Back Guarantee seal" width="240" height="240" decoding="async"><p>Try the full playbook for 14 days. If it's not right for you, email us and we'll refund your&nbsp;$7.</p></div></aside>
 </div>
 </div></section>
+<script>
+(function(){
+  if(!window.CGL_AB||CGL_AB.variant!=="video")return;
+  var mid=document.querySelector(".o-mid"),g=mid&&mid.querySelector("[data-video]");
+  if(!g)return;
+  var box=document.createElement("div");
+  box.className="o-video o-pitch";
+  box.setAttribute("data-video","");
+  box.setAttribute("data-video-src","assets/cgl-thank-you-video.mp4");
+  box.setAttribute("data-video-poster","../assets/cgl-thank-you-video-poster.jpg");
+  var im=document.createElement("img");
+  im.className="o-poster";im.src="../assets/cgl-thank-you-video-poster.jpg";im.alt="A short video about The AI Operator Playbook";im.width=1280;im.height=720;
+  box.appendChild(im);
+  g.removeAttribute("data-video");g.removeAttribute("data-video-poster");g.classList.add("o-graphic");
+  mid.insertBefore(box,mid.firstChild);
+  mid.appendChild(g);
+})();
+</script>
 <section class="s o-stacksec"><div class="wrap">
 <div class="shead center o-head"><div class="kick">Your Upgrade</div><h2>Everything Inside the Full AI Operator Playbook</h2></div>
 <div class="o-stack"><div class="o-mock"><img class="m1" src="../assets/offer-part-2.webp" alt="A category page from The AI Operator Playbook" width="935" height="1210" loading="lazy"><img class="m2" src="../assets/offer-inside-1.webp" alt="An inside playbook page" width="935" height="1210" loading="lazy"><img class="m3" src="../assets/playbook-cover.webp" alt="Cover of The AI Operator Playbook" width="935" height="1210" loading="lazy"></div>
@@ -72,7 +112,8 @@
 <p>Computer Gig Lab publishes educational guides about services you can offer on your own. This is not a job board and we do not list job openings. No income or results are promised.</p>
 <p>&copy; 2026 Computer Gig Lab. All rights reserved.</p>
 </div></footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=2"></script>
 <script src="../assets/offer.js?v=1"></script>
+<script src="../assets/ab-thank-you.js?v=1"></script>
 </body>
 </html>

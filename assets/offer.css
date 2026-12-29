@@ -216,3 +216,8 @@
  .offer .o-stage{gap:32px}
  .offer .o-guar-rail{padding:16px 14px 18px}
 }
+
+/* Thank-you video variant: pitch video above the buy button, product graphic kept below it */
+.ab-video .o-ty .o-graphic{margin-top:28px}
+@media (min-width:1101px){.ab-video .o-ty .o-rail{align-self:start;margin-top:0}}
+@media (max-width:760px){.ab-video .o-ty .o-graphic{margin-top:22px}}
