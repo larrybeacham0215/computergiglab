@@ -46,7 +46,7 @@
     document.querySelector(".hero").style.minHeight="0";
     if(!video)video=L.player($("lk-player"),{endLabel:"Unlock the Video Training",onEnd:function(){begin(true)}});
   }
-  function count(list){var n=(list&&list.length)||20;$("lk-count").textContent=n+" videos and "+n+" Gig Kits"}
+  function count(list){var n=(list&&list.length)||25;$("lk-count").textContent=n+" videos and "+n+" Gig Kits"}
   function owned(d,fresh){
     var href=base+"/video-library/?t="+d.library;
     $("lib-link").href=href;$("lib").classList.remove("hidden");

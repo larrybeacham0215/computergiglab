@@ -55,7 +55,7 @@
     if(d.offer==="downsell"){
       $("up-eyebrow").innerHTML="<span>Special Offer</span> The AI Operator Video Training";
       $("up-title").innerHTML="Get the Video Training <em>for Less</em>";
-      $("up-sub").textContent="Same 20 walkthroughs and 20 Gig Kits, with the same 14-day guarantee, at a lower one-time price.";
+      $("up-sub").textContent="Same 25 walkthroughs and 25 Gig Kits, with the same 14-day guarantee, at a lower one-time price.";
     }
     if(d.videos&&d.videos.length){
       var list=$("up-list");list.innerHTML="";
