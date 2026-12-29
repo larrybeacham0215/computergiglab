@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,400..600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/library-preview.css?v=1">
 </head>
 <body data-page="access">
 <header class="top"><div class="wrap"><a class="brand" href="../"><img src="../favicon.svg" alt="" width="34" height="34"><span>Computer Gig <b>Lab</b></span></a><span class="topnote">Practical playbooks for computer-based work</span></div></header>
@@ -32,12 +33,46 @@
 <p class="sub">Download The AI Operator Playbook, 2027 Edition, and save a copy to your device.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" id="dl" href="#" data-primary>Download My Playbook</a><a class="btn ghost" id="view" href="#" target="_blank" rel="noopener">Read Online</a></div>
 <div id="lib" class="hidden" style="margin-top:18px;padding:14px 18px;border:1px solid rgba(240,189,92,.45);border-radius:12px;background:rgba(255,255,255,.05);max-width:560px"><strong style="color:#fff">Your video training is ready too.</strong><br><a id="lib-link" href="#" style="color:#f0bd5c;font-weight:700">Open My Video Library &rarr;</a></div>
+<div id="lk-teaser" class="lk-teaser hidden"><strong>Want to watch each gig done step by step?</strong><br><a href="#video-training">Preview the Video Training &rarr;</a></div>
 <p class="fine" id="who" style="margin-top:16px"></p>
 <p class="fine">Download links expire after one hour. Reload this page any time for a fresh one.</p>
 <ul class="checks" style="color:#d5deea"><li>Read the Introduction and The AI Operator Model</li><li>Use How to Use This Book to pick one gig</li><li>Build your first sample this week</li></ul></div>
 <div id="missing" class="hidden"><span class="pill">Access</span><h1>We Could Not Open This Link</h1><p class="sub">Please use the link in your order email. If you just paid, wait a minute and reload this page. Need help? Email <a href="mailto:hello@computergiglab.com">hello@computergiglab.com</a>.</p><a class="btn" href="../playbook/" data-primary>View the Playbook</a></div>
 </div>
 <div class="coverbox"><img src="../assets/playbook-cover.webp" alt="Cover of The AI Operator Playbook" width="935" height="1210"></div>
+</div></section>
+<section class="lk hidden" id="video-training"><div class="wrap">
+<div class="lk-head"><div class="lk-eyebrow"><span id="lk-tag"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>Locked</span>The AI Operator Video Training</div>
+<h2 id="lk-h">Watch Each Gig <em>Done Step by Step</em></h2>
+<p class="lk-sub" id="lk-sub">Your playbook shows you what to do. The video training lets you follow along on screen, with a ready-to-use Gig Kit for every walkthrough.</p></div>
+<div class="lk-stage">
+<div class="lk-left"><div id="lk-player"></div><p class="lk-cap" id="lk-cap">Free preview from walkthrough 01, Review Response Desk for Cafes.</p></div>
+<div class="lk-panel" id="lk-panel">
+<div id="lk-intro"><h3>Unlock the Full Library</h3><ul class="lk-list"><li>20 step-by-step video walkthroughs</li><li>20 downloadable Gig Kits with prompts, a tracker and a sample</li><li>Numbered chapters so you can jump to any step</li><li>One-time payment. No subscription.</li></ul>
+<p class="lk-price"><strong data-lk-price></strong>one-time payment</p>
+<button class="btn full" type="button" id="lk-go">Unlock the Video Training</button></div>
+<div id="lk-confirm" class="hidden"><h3>Confirm Your Purchase</h3>
+<p>We will charge your saved card once. Your library opens right away.</p>
+<div class="lk-confirm"><div class="lk-row"><span>Item</span><b>The AI Operator Video Training</b></div><div class="lk-row"><span>Card</span><b id="lk-cardname"></b></div><div class="lk-row tot"><span>Total today</span><b data-lk-price></b></div></div>
+<button class="btn full" type="button" id="lk-pay">Confirm and Unlock</button>
+<div class="lk-links"><button class="lk-link" type="button" id="lk-other">Use a different card</button><button class="lk-link" type="button" data-lk-cancel>Cancel</button></div></div>
+<div id="lk-form" class="hidden"><h3>Add Your Payment Details</h3>
+<p>One-time payment of <strong data-lk-price></strong>. Your library opens right away.</p>
+<div class="lk-stripe" id="lk-stripe"></div>
+<button class="btn full" type="button" id="lk-cardgo" disabled>Unlock the Video Training</button>
+<div class="lk-links"><span></span><button class="lk-link" type="button" data-lk-cancel>Cancel</button></div></div>
+<div id="lk-wait" class="hidden"><h3>One Moment</h3><p id="lk-waitmsg">Confirming your payment...</p></div>
+<div id="lk-done" class="hidden"><span class="lk-open">&#10003; Unlocked</span><h3>Your Video Library Is Open</h3>
+<p>All 20 walkthroughs and 20 Gig Kits are ready for you. We also emailed you a link so you can come back any time.</p>
+<a class="btn full" id="lk-openlink" href="#">Open My Video Library</a></div>
+<div id="lk-closed" class="hidden"><h3>Video Training Access Is Closed</h3>
+<p>Access to the video training for this order has ended. Your playbook is still yours. If you have a question, email <a href="mailto:hello@computergiglab.com">hello@computergiglab.com</a>.</p></div>
+<p class="lk-err" id="lk-err" role="alert"></p>
+<div id="lk-guar"><div class="lk-guar"><img src="../assets/guarantee-seal.svg" alt="14-Day Money-Back Guarantee seal" width="240" height="240" loading="lazy" decoding="async"><p><b>14-Day Money-Back Guarantee.</b> If the training is not right for you, email us within 14 days and we will refund your payment.</p></div></div>
+</div></div>
+<div class="lk-gh"><h3 id="lk-gh">Inside the Library</h3><span id="lk-count">20 videos and 20 Gig Kits</span></div>
+<div class="lk-grid" id="lk-grid"></div>
+<div class="lk-foot" id="lk-foot"><button class="btn" type="button" id="lk-go2">Unlock the Video Training</button><p><span data-lk-price></span> one-time payment &middot; 14-Day Money-Back Guarantee</p></div>
 </div></section>
 </main>
 <footer><div class="wrap">
@@ -47,6 +82,7 @@
 <p>&copy; 2026 Computer Gig Lab. All rights reserved.</p>
 </div></footer>
 <script src="../assets/site.js?v=4"></script>
-<script src="../assets/access-library.js?v=1"></script>
+<script src="../assets/library-preview.js?v=1"></script>
+<script src="../assets/access-library.js?v=2"></script>
 </body>
 </html>
