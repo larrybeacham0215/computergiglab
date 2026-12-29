@@ -11,7 +11,8 @@
   }
   function money(c,cur){var v=c/100;try{return new Intl.NumberFormat("en-US",{style:"currency",currency:(cur||"usd").toUpperCase(),minimumFractionDigits:c%100?2:0}).format(v)}catch(e){return "$"+v}}
   function err(m){$("lk-err").textContent=m||""}
-  function view(id){["lk-intro","lk-confirm","lk-form","lk-wait","lk-done","lk-closed"].forEach(function(i){$(i).classList.toggle("hidden",i!==id)})}
+  function view(id){
+    var e=$("lk-err");if(id==="lk-form")$("lk-form").insertBefore(e,$("lk-stripe"));else $("lk-panel").insertBefore(e,$("lk-guar"));["lk-intro","lk-confirm","lk-form","lk-wait","lk-done","lk-closed"].forEach(function(i){$(i).classList.toggle("hidden",i!==id)})}
   function setBusy(on,btn,text){
     busy=on;
     document.querySelectorAll("#lk-panel button,#lk-go2").forEach(function(b){b.disabled=on});
@@ -135,7 +136,7 @@
   function fallback(d,msg){
     setBusy(false);
     if(offer)offer.card=null;
-    var m=(d.error||msg||"We could not complete this payment.")+" You can try another card below.";
+    var m=(d.error||msg||"We could not complete this payment.")+" You can try another card here.";
     if(d.client_secret&&d.intent!=="requires_action"){showCard(d.client_secret);err(m);return}
     newCard(m);
   }
