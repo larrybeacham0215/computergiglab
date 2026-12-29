@@ -228,3 +228,20 @@
 .o-play:hover .o-playbtn,.o-play:focus-visible .o-playbtn{transform:scale(1.07)}
 .o-playtag{position:absolute;z-index:1;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:rgba(7,15,28,.82);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;border-radius:99px;border:1px solid rgba(240,189,92,.45)}
 @media (max-width:760px){.o-playbtn{width:56px;height:56px;margin:-28px 0 0 -28px;box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 6px rgba(240,189,92,.22)}.o-playbtn svg{width:26px;height:26px}.o-playtag{font-size:11px;bottom:8px;padding:4px 10px}}
+
+/* 6 Bonuses Included */
+.offer .o-bonuses{background:linear-gradient(180deg,#fffaf0,#fbf3e2);border-top:1px solid #f0e2c2;border-bottom:1px solid #f0e2c2}
+.o-pb .o-bonuses{background:linear-gradient(180deg,#f4faf9,#e9f4f2);border-color:#d3e8e5}
+.offer .o-bongrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.offer .o-bon{position:relative;background:#fff;border:1px solid #eadfc6;border-radius:18px;padding:24px 24px 26px;box-shadow:0 12px 30px rgba(13,27,46,.07);overflow:hidden}
+.o-pb .o-bon{border-color:#cfe3e0}
+.offer .o-bon::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.offer .o-bon-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.offer .o-bon-n{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--goldd)}
+.offer .o-bon-tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--navy);padding:4px 10px;border-radius:99px}
+.o-pb .o-bon-tag{background:#0b3b3a}
+.offer .o-bon h3{font-size:21px;margin:0 0 8px}
+.offer .o-bon p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.5}
+.offer .o-bonbuy{max-width:460px;margin:32px auto 0}
+@media (max-width:960px){.offer .o-bongrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.offer .o-bongrid{grid-template-columns:1fr;gap:14px}.offer .o-bon{padding:20px}}
