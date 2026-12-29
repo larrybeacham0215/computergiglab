@@ -55,14 +55,14 @@
     if(d.offer==="downsell"){
       $("up-eyebrow").innerHTML="<span>Special Offer</span> The AI Operator Video Training";
       $("up-title").innerHTML="Get the Video Training <em>for Less</em>";
-      $("up-sub").textContent="Same 20 walkthroughs and the same 14-day guarantee, at a lower one-time price.";
+      $("up-sub").textContent="Same 20 walkthroughs and 20 Gig Kits, with the same 14-day guarantee, at a lower one-time price.";
     }
     if(d.videos&&d.videos.length){
       var list=$("up-list");list.innerHTML="";
       d.videos.forEach(function(v){
         var li=document.createElement("li"),n=document.createElement("span"),w=document.createElement("div"),s=document.createElement("strong"),p=document.createElement("p");
         n.className="up-num";n.textContent=(v.slot<10?"0":"")+v.slot;s.textContent=v.title;p.textContent=v.summary||"";
-        w.appendChild(s);w.appendChild(p);li.appendChild(n);li.appendChild(w);list.appendChild(li);
+        w.appendChild(s);w.appendChild(p);var k=document.createElement("span");k.className="up-kt";k.textContent="Video + Gig Kit";w.appendChild(k);li.appendChild(n);li.appendChild(w);list.appendChild(li);
       });
     }
     no.href=no2.href=base+"/access/?t="+d.access;
