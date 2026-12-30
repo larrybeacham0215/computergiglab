@@ -19,6 +19,8 @@
   var ab=tag(q.get("ab"));
   if(!ab&&from==="thank-you"){var s=store("cgl_ab_ty");if(s==="video"||s==="novideo")ab="ab-"+s}
   var order={r:r,ad:ad,e:eEmail?"":tag(eRaw),from:from,ab:ab,base:base};
+  var lt=q.get("lt")||"";
+  if(lt)order.lt=lt;
   function call(body){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(body)}).then(function(x){return x.json()})}
   function withOrder(o){var x={};for(var k in order)x[k]=order[k];for(var j in o)x[j]=o[j];return x}
   var $=function(id){return document.getElementById(id)};
@@ -30,7 +32,7 @@
   else if(r||ad){var bq=new URLSearchParams();if(r)bq.set("r",r);if(ad)bq.set("ad",ad);back.href=base+"/playbook/?"+bq.toString()}
   function netMsg(x,d){var m=x&&x.message;return !m||m==="Failed to fetch"||m==="stripe"||m==="Load failed"?d:m}
 
-  function fallback(msg){loading.classList.add("hidden");form.classList.add("hidden");fb.classList.remove("hidden");if(msg)$("co-fb-msg").textContent=msg}
+  function fallback(msg){if(lt){go.style.display="none";msg=msg&&msg.indexOf("test checkout")>=0?msg:"This test checkout could not load. Please reload the page."}loading.classList.add("hidden");form.classList.add("hidden");fb.classList.remove("hidden");if(msg)$("co-fb-msg").textContent=msg}
   go.addEventListener("click",function(){
     var l=go.textContent,fe=$("co-fb-err");fe.textContent="";go.disabled=true;go.textContent="Opening secure checkout...";
     call(withOrder({action:"checkout",ui:"hosted"})).then(function(d){
@@ -157,8 +159,8 @@
   }
 
   var stripeReady=loadStripe();stripeReady.catch(function(){});
-  call({action:"checkout_config",r:r}).then(function(cfg){
-    if(!cfg.ok||cfg.mode!=="custom"||!/^pk_(live|test)_/.test(cfg.publishable_key||"")){fallback();return}
+  call(lt?{action:"checkout_config",r:r,lt:lt}:{action:"checkout_config",r:r}).then(function(cfg){
+    if(!cfg.ok||cfg.mode!=="custom"||!/^pk_(live|test)_/.test(cfg.publishable_key||"")){fallback(lt?cfg.error:undefined);return}
     if(cfg.amount)document.querySelectorAll("[data-amt]").forEach(function(n){n.textContent=money(cfg.amount,cfg.currency)});
     var pf=cfg.prefill||{};
     if(pf.name&&!nameIn.value)nameIn.value=pf.name;
