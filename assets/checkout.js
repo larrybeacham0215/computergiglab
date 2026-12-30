@@ -108,6 +108,7 @@
     ".Error":{fontSize:"13px"}
   }};
   if(innerWidth>900&&innerHeight<=780){appearance.variables.gridRowSpacing="8px";appearance.variables.labelSpacing="4px";appearance.rules[".Input"].padding="9px 13px"}
+  if(innerWidth<=900){appearance.variables.gridRowSpacing="8px";appearance.variables.labelSpacing="3px";appearance.variables.labelFontSize="13px";appearance.rules[".Input"].padding="8px 12px"}
 
   function mount(cfg,d){
     intent=d;
