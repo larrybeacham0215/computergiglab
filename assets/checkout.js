@@ -18,7 +18,11 @@
   var eEmail=EMAIL.test(eRaw)?eRaw:"";
   var ab=tag(q.get("ab"));
   if(!ab&&from==="thank-you"){var s=store("cgl_ab_ty");if(s==="video"||s==="novideo")ab="ab-"+s}
-  var order={r:r,ad:ad,e:eEmail?"":tag(eRaw),from:from,ab:ab,base:base};
+  var utm_source=tag(q.get("utm_source"))||store("cgl_src")||sess("utm_source")||"";
+  var utm_medium=tag(q.get("utm_medium"))||store("cgl_med")||sess("utm_medium")||"";
+  var utm_campaign=tag(q.get("utm_campaign"))||store("cgl_cmp")||sess("utm_campaign")||"";
+  var utm_content=tag(q.get("utm_content"))||store("cgl_cnt")||sess("utm_content")||"";
+  var order={r:r,ad:ad,e:eEmail?"":tag(eRaw),utm_source:utm_source,utm_medium:utm_medium,utm_campaign:utm_campaign,utm_content:utm_content,from:from,ab:ab,base:base};
   var lt=q.get("lt")||"";
   if(lt)order.lt=lt;
   function call(body){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(body)}).then(function(x){return x.json()})}

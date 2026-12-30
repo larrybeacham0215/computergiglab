@@ -4,10 +4,23 @@
   var base=new URL(root,location.href).href.replace(/\/$/,"");
   var q=new URLSearchParams(location.search);
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function sess(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
   function tag(v){return String(v||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,80)}
   var ad=tag(q.get("ad"));
-  if(ad){var prevAd=store("cgl_ad")||"";store("cgl_ad",ad);if(q.has("utm_source")||prevAd!==ad)store("cgl_src",tag(q.get("utm_source")));if(q.has("utm_campaign")||prevAd!==ad)store("cgl_cmp",tag(q.get("utm_campaign")))}
-  else ad=store("cgl_ad")||"";
+  if(ad){
+    var prevAd=store("cgl_ad")||"";
+    store("cgl_ad",ad);
+    if(q.has("utm_source")||prevAd!==ad)store("cgl_src",tag(q.get("utm_source")));
+    if(q.has("utm_medium")||prevAd!==ad)store("cgl_med",tag(q.get("utm_medium")));
+    if(q.has("utm_campaign")||prevAd!==ad)store("cgl_cmp",tag(q.get("utm_campaign")));
+    if(q.has("utm_content")||prevAd!==ad)store("cgl_cnt",tag(q.get("utm_content")));
+  } else {
+    ad=store("cgl_ad")||"";
+    if(q.has("utm_source"))store("cgl_src",tag(q.get("utm_source")));
+    if(q.has("utm_medium"))store("cgl_med",tag(q.get("utm_medium")));
+    if(q.has("utm_campaign"))store("cgl_cmp",tag(q.get("utm_campaign")));
+    if(q.has("utm_content"))store("cgl_cnt",tag(q.get("utm_content")));
+  }
   var r=q.get("r")||"";
   if(/^[0-9a-f]{64}$/.test(r)) store("cgl_r",r); else r=store("cgl_r")||"";
   var e=tag(q.get("e"));
@@ -15,11 +28,19 @@
   if(!visitor){visitor=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));store("cgl_v",visitor)}
   function call(body){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(body)}).then(function(x){return x.json()})}
   var page=document.body.getAttribute("data-page")||"home";
-  var attr={ad:ad,utm_source:store("cgl_src")||"",utm_campaign:store("cgl_cmp")||""};
-  try{call({action:"visit",visitor:visitor,page:(window.CGL_AB&&CGL_AB.tag)||page,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign,referrer:document.referrer.split("?")[0],device:innerWidth<700?"mobile":"desktop"}).catch(function(){})}catch(x){}
+  var attr={
+    ad:ad,
+    utm_source:store("cgl_src")||sess("utm_source")||"",
+    utm_medium:store("cgl_med")||sess("utm_medium")||"",
+    utm_campaign:store("cgl_cmp")||sess("utm_campaign")||"",
+    utm_content:store("cgl_cnt")||sess("utm_content")||""
+  };
+  if(attr.utm_source)sess("utm_source",attr.utm_source);
+  if(attr.utm_medium)sess("utm_medium",attr.utm_medium);
+  if(attr.utm_campaign)sess("utm_campaign",attr.utm_campaign);
+  if(attr.utm_content)sess("utm_content",attr.utm_content);
+  try{call({action:"visit",visitor:visitor,page:(window.CGL_AB&&CGL_AB.tag)||page,ad:ad,utm_source:attr.utm_source,utm_medium:attr.utm_medium,utm_campaign:attr.utm_campaign,utm_content:attr.utm_content,referrer:document.referrer.split("?")[0],device:innerWidth<700?"mobile":"desktop"}).catch(function(){})}catch(x){}
   var $=function(s){return document.querySelector(s)};
-  /* Opt-in sticker split test: link a new signup to this visitor so the lead counts for the variant.
-     Records <variant tag>/lead/<first 32 hex of sha256(lead token)> in cgl_visits, same as the thank-you test. */
   function linkOptin(t){
     try{
       var ab=window.CGL_AB;
@@ -27,7 +48,7 @@
       if(!/^[0-9a-f]{64}$/.test(t)||!(window.crypto&&crypto.subtle&&window.TextEncoder))return Promise.resolve();
       return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(function(buf){
         var lead=Array.prototype.map.call(new Uint8Array(buf),function(b){return("0"+b.toString(16)).slice(-2)}).join("").slice(0,32);
-        return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({action:"visit",visitor:visitor,page:ab.tag+"/lead/"+lead,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign,referrer:"",device:innerWidth<700?"mobile":"desktop"}),keepalive:true}).catch(function(){});
+        return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({action:"visit",visitor:visitor,page:ab.tag+"/lead/"+lead,ad:ad,utm_source:attr.utm_source,utm_medium:attr.utm_medium,utm_campaign:attr.utm_campaign,utm_content:attr.utm_content,referrer:"",device:innerWidth<700?"mobile":"desktop"}),keepalive:true}).catch(function(){});
       }).catch(function(){});
     }catch(x){return Promise.resolve()}
   }
@@ -36,8 +57,14 @@
     ev.preventDefault();
     var b=form.querySelector("button"),err=$("#optin-err"),label=b.textContent;
     err.textContent="";b.disabled=true;b.textContent="Sending your sampler...";
-    call({action:"optin",first_name:form.first_name.value,email:form.email.value,website:form.website.value,ad:ad,utm_source:attr.utm_source,utm_campaign:attr.utm_campaign}).then(function(d){
-      if(d.ok&&d.r){store("cgl_r",d.r);var go=function(){location.href=base+"/thank-you/?r="+d.r};linkOptin(d.r).then(go,go);return}
+    call({action:"optin",first_name:form.first_name.value,email:form.email.value,website:form.website.value,ad:ad,utm_source:attr.utm_source,utm_medium:attr.utm_medium,utm_campaign:attr.utm_campaign,utm_content:attr.utm_content}).then(function(d){
+      if(d.ok&&d.r){
+        store("cgl_r",d.r);
+        if(attr.utm_campaign)sess("utm_campaign",attr.utm_campaign);
+        if(attr.utm_medium)sess("utm_medium",attr.utm_medium);
+        var go=function(){location.href=base+"/thank-you/?r="+d.r};
+        linkOptin(d.r).then(go,go);return;
+      }
       if(d.ok&&d.existing){try{localStorage.removeItem("cgl_r")}catch(x){}location.href=base+"/thank-you/?sent=1";return}
       throw new Error(d.error||"Please try again.");
     }).catch(function(x){err.textContent=x.message==="Failed to fetch"?"We could not reach the server. Please try again.":x.message;b.disabled=false;b.textContent=label});
@@ -47,7 +74,7 @@
       ev.preventDefault();
       var label=b.textContent,err=b.parentNode.querySelector(".err");
       if(err)err.textContent="";b.disabled=true;b.textContent="Opening secure checkout...";
-      call({action:"checkout",r:r,ad:ad,e:e,from:page,base:base,ab:window.CGL_AB?CGL_AB.kind+"-"+CGL_AB.variant:""}).then(function(d){
+      call({action:"checkout",r:r,ad:ad,e:e,utm_source:attr.utm_source,utm_medium:attr.utm_medium,utm_campaign:attr.utm_campaign,utm_content:attr.utm_content,from:page,base:base,ab:window.CGL_AB?CGL_AB.kind+"-"+CGL_AB.variant:""}).then(function(d){
         if(d.ok&&d.url){location.href=d.url;return}
         throw new Error(d.error||"Checkout is unavailable. Please try again.");
       }).catch(function(x){if(err)err.textContent=x.message==="Failed to fetch"?"We could not reach checkout. Please try again.":x.message;b.disabled=false;b.textContent=label});
@@ -55,14 +82,13 @@
   });
   window.addEventListener("pageshow",function(ev){if(ev.persisted)location.reload()});
   if(page==="thank-you"){
-    var dl=$("#sampler"),note=$("#sampler-note"),title=$("#sampler-title");
-    var fb=function(){dl.href=base+"/dl/computer-gig-lab-free-sampler.pdf";dl.setAttribute("download","");dl.classList.remove("hidden");title.textContent="Your free sampler is ready";note.textContent="Download it now and save a copy."};
+    var dl=$("#sampler"),title=$("#sampler-title");
+    var fb=function(){if(dl){dl.href=base+"/dl/computer-gig-lab-free-sampler.pdf";dl.setAttribute("download","")}};
     if(q.get("sent")||!r){fb()}
     else call({action:"sampler",r:r}).then(function(d){
       if(!d.ok)throw 0;
-      dl.href=d.download;
-      if(d.first_name)title.textContent=d.first_name+", your sampler is ready";
-      note.textContent=d.emailed?"We also emailed you a copy.":"Download it now and save a copy.";
+      if(dl){dl.href=d.download;dl.removeAttribute("download")}
+      if(d.first_name&&title)title.textContent="Success, "+d.first_name+"! Your Free 10-Gig Sampler is on its way to your inbox.";
     }).catch(fb);
   }
   if(page==="access"){
