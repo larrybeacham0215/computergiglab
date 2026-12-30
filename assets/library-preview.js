@@ -34,7 +34,7 @@
   function player(box,opts){
     opts=opts||{};box.innerHTML="";box.classList.add("lk-player");
     var v=el("video");v.preload="none";v.playsInline=true;v.setAttribute("playsinline","");v.poster=A+"preview.webp?v=1";
-    var s=el("source");s.src=A+"preview.mp4?v=1";s.type="video/mp4";v.appendChild(s);
+    var s=el("source");s.src=A+"preview.mp4?v=2";s.type="video/mp4";v.appendChild(s);
     var ov=el("button","lk-ov");ov.type="button";ov.setAttribute("aria-label","Play the free preview");
     ov.innerHTML='<img src="'+A+'preview.webp?v=1" alt="" width="1280" height="720" loading="lazy"><span class="lk-play">'+PLAY+'</span><span class="lk-ptag">Free preview &middot; 0:45</span>';
     var end=el("div","lk-end hidden");
