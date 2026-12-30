@@ -51,7 +51,7 @@
       if(c.brand==="amex")brand="American Express";if(c.brand==="mastercard")brand="Mastercard";
       how="your "+(c.wallet==="apple_pay"?"Apple Pay ":c.wallet==="google_pay"?"Google Pay ":"")+brand+" ending in "+c.last4;
     }
-    $("up-fine").textContent="One click charges "+money(d.amount,d.currency)+" once to "+how+".";
+    $("up-fine").textContent="One-time "+money(d.amount,d.currency)+" charge to "+how+" \u00b7 Instant access \u00b7 14-day money-back guarantee";
     if(d.offer==="downsell"){
       $("up-eyebrow").innerHTML="<span>Special Offer</span> The AI Operator Video Training";
       $("up-title").innerHTML="Get the Video Training <em>for Less</em>";
