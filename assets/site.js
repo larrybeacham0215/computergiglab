@@ -6,7 +6,7 @@
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   function tag(v){return String(v||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,80)}
   var ad=tag(q.get("ad"));
-  if(ad){store("cgl_ad",ad);store("cgl_src",tag(q.get("utm_source")));store("cgl_cmp",tag(q.get("utm_campaign")))}
+  if(ad){var prevAd=store("cgl_ad")||"";store("cgl_ad",ad);if(q.has("utm_source")||prevAd!==ad)store("cgl_src",tag(q.get("utm_source")));if(q.has("utm_campaign")||prevAd!==ad)store("cgl_cmp",tag(q.get("utm_campaign")))}
   else ad=store("cgl_ad")||"";
   var r=q.get("r")||"";
   if(/^[0-9a-f]{64}$/.test(r)) store("cgl_r",r); else r=store("cgl_r")||"";
